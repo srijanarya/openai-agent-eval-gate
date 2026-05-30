@@ -1,0 +1,25 @@
+[project]
+name = "openai-agent-eval-gate"
+version = "0.1.0"
+description = "A document-grounded research agent whose every answer must clear an independent faithfulness judge (OpenAI Agents SDK output guardrail) before it ships."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "openai-agents>=0.2",
+    "pydantic>=2",
+    "python-dotenv>=1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
